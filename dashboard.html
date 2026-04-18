@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-4">
+  <h2 class="text-center">Smart Student Utility Portal</h2>
+
+  <!-- Calculator -->
+  <div class="card p-3 mt-3">
+    <h4>Calculator</h4>
+    <input type="number" id="num1" class="form-control mb-2" placeholder="Number 1">
+    <input type="number" id="num2" class="form-control mb-2" placeholder="Number 2">
+    <button class="btn btn-success" onclick="add()">Add</button>
+    <p id="result"></p>
+  </div>
+
+  <!-- To-Do -->
+  <div class="card p-3 mt-3">
+    <h4>To-Do List</h4>
+    <input type="text" id="task" class="form-control mb-2" placeholder="Enter task">
+    <button class="btn btn-primary" onclick="addTask()">Add Task</button>
+    <ul id="list"></ul>
+  </div>
+
+  <!-- Student Form -->
+  <div class="card p-3 mt-3">
+    <h4>Student Form</h4>
+    <input type="text" id="name" class="form-control mb-2" placeholder="Name">
+    <input type="email" id="email" class="form-control mb-2" placeholder="Email">
+    <button class="btn btn-info" onclick="addStudent()">Add</button>
+
+    <table class="table mt-3">
+      <thead>
+        <tr><th>Name</th><th>Email</th></tr>
+      </thead>
+      <tbody id="table"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+// Calculator
+function add(){
+  let a = Number(document.getElementById("num1").value);
+  let b = Number(document.getElementById("num2").value);
+  document.getElementById("result").innerText = "Result: " + (a + b);
+}
+
+// To-Do
+function addTask(){
+  let task = document.getElementById("task").value;
+  let li = document.createElement("li");
+  li.innerText = task;
+  document.getElementById("list").appendChild(li);
+}
+
+// Student Form
+function addStudent(){
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+
+  let row = "<tr><td>"+name+"</td><td>"+email+"</td></tr>";
+  document.getElementById("table").innerHTML += row;
+}
+</script>
+
+</body>
+</html>
